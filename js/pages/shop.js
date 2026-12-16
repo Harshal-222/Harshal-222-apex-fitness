@@ -84,7 +84,7 @@
             '<button type="button" class="btn btn--ghost btn--sm" data-fav-prod="' + p.id + '" aria-pressed="' + saved + '">' + (saved ? 'Saved' : 'Save') + '</button>' +
           '</div>' +
           '<h3 style="margin:0">' + U.esc(p.name) + '</h3>' +
-          '<div class="product-card__price">' + fmtINR(p.price) + (p.mrp && p.mrp > p.price ? '<span class="product-card__mrp">' + fmtINR(p.mrp) + '</span>' : '') + '</div>' +
+          '<p class="note">Reference price · confirm current price and variant with seller</p>' +\n          '<div class="product-card__price">' + fmtINR(p.price) + (p.mrp && p.mrp > p.price ? '<span class="product-card__mrp">' + fmtINR(p.mrp) + '</span>' : '') + '</div>' +
           '<ul class="product-card__specs">' + specList + '</ul>' +
           '<div class="product-card__actions">' +
             '<a class="btn btn--sm" style="flex:1" href="' + U.esc(p.url) + '" target="_blank" rel="noopener noreferrer">Shop ' + U.esc(p.brand === 'Optimum Nutrition' ? 'ON' : p.brand) + ' ↗</a>' +
@@ -109,7 +109,7 @@
       '<div style="display:grid;gap:var(--s-3);grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:center;margin-bottom:var(--s-3)">' +
         '<figure class="media" style="aspect-ratio:4/3"><img src="' + root + p.image + '" alt="' + U.esc(p.name) + '"></figure>' +
         '<div>' +
-          '<div class="product-card__price" style="font-size:1.7rem;margin-bottom:8px">' + fmtINR(p.price) + (p.mrp && p.mrp > p.price ? '<span class="product-card__mrp">' + fmtINR(p.mrp) + '</span>' : '') + '</div>' +
+          '<p class="note">Reference price · confirm current price and variant with seller</p>' +\n          '<div class="product-card__price" style="font-size:1.7rem;margin-bottom:8px">' + fmtINR(p.price) + (p.mrp && p.mrp > p.price ? '<span class="product-card__mrp">' + fmtINR(p.mrp) + '</span>' : '') + '</div>' +
           '<p>' + U.esc(p.summary) + '</p>' +
           '<p class="note">Store: ' + U.esc(p.source) + '</p>' +
           '<div class="cta-row"><a class="btn btn--sm" href="' + U.esc(p.url) + '" target="_blank" rel="noopener noreferrer">Shop on ' + U.esc(p.source) + ' ↗</a></div>' +
