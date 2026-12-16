@@ -19,7 +19,7 @@
       '<td><strong>' + U.esc(f.name) + '</strong><span class="tag">' + L[f.state] + '</span>' + (f.diet === 'vegan' ? '<span class="tag tag--ok">vegan</span>' : '') +
       (f.alt ? '<br><span class="note">' + U.esc(f.alt) + '</span>' : '') + (f.note ? '<br><span class="note">' + U.esc(f.note) + '</span>' : '') + '</td>' +
       '<td class="num">' + n(s.protein) + '</td><td class="num">' + n(s.kcal, 0) + '</td><td class="num">' + n(s.carbs) + '</td><td class="num">' + n(s.fat) + '</td><td class="num">' + n(s.fibre) +
-      '</td><td class="num">' + N.proteinPer100kcal(f).toFixed(1) + '</td><td>' + U.esc(f.source) + '</td></tr>';
+      '</td><td class="num">' + N.proteinPer100kcal(f).toFixed(1) + '</td><td>' + U.esc(f.source) + '<br><span class="note">Reference value · verify before relying on it</span></td></tr>';
   }
   function renderCompare() {
     if (selected.length < 2) { cmp.innerHTML = '<p class="note">Select two to four ingredients to compare them side by side.</p>'; return; }
@@ -35,7 +35,7 @@
     var list = N.sort(N.filter(foods, { query: q.value, category: cat.value, vegan: vegan.checked }), sort.value);
     head.textContent = 'Values scaled to ' + grams + ' g';
     body.innerHTML = list.length ? list.map(row).join('') : '<tr><td colspan="9" class="note">No foods match. Try a shorter search or clear filters.</td></tr>';
-    count.textContent = 'Showing ' + list.length + ' of ' + foods.length + ' verified ingredients';
+    count.textContent = 'Showing ' + list.length + ' of ' + foods.length + ' reference entries · verification in progress';
     renderCompare();
   }
   amount.addEventListener('input', function () {
