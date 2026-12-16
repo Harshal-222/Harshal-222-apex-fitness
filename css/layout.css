@@ -276,3 +276,25 @@ body{padding-bottom:calc(var(--tabbar-h) + 18px)}
   body{padding-bottom:0}
   .site-footer{padding-bottom:var(--s-5)}
 }
+
+
+/* ---------- Home hero: dark translucent floating navigation ---------- */
+body[data-env="home"] .site-header__inner{
+  background:rgba(15,17,22,.42);
+  color:#ffffff;
+  border-color:rgba(255,255,255,.2);
+  backdrop-filter:blur(18px) saturate(135%);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  box-shadow:0 8px 28px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.08);
+}
+body[data-env="home"] .site-header__inner .nav a{
+  color:rgba(255,255,255,.9);
+}
+body[data-env="home"] .site-header__inner .nav a:hover{
+  color:#ffffff;
+  background:rgba(255,255,255,.1);
+}
+body[data-env="home"] .site-header__inner .nav a[aria-current="page"]{
+  color:#ffffff;
+  background:rgba(255,255,255,.14);
+}
