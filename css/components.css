@@ -657,106 +657,181 @@ progress{width:100%;height:8px;accent-color:var(--accent);border-radius:99px}
 .sheet .search input{flex:1;padding:.58rem .9rem;border-radius:99px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 
 
-/* ---------- APEX Campaign Hero: editorial image-led layout ---------- */
+
+/* ---------- APEX Homepage Hero: full-frame image, no crop ---------- */
 .hero-apex{
   position:relative;
-  min-height:min(88svh,900px);
-  padding:calc(var(--header-h) + 48px) 0 64px;
-  display:flex;
-  align-items:center;
-  color:#fff;
-  background:#090a0c;
+  width:100%;
+  height:100svh;
+  min-height:620px;
+  max-height:1100px;
+  padding:0;
+  display:block;
+  overflow:hidden;
+  isolation:isolate;
+  color:#ffffff;
+  background:#08090b;
+}
+.hero-apex__media{
+  position:absolute;
+  inset:calc(var(--header-h) + 10px) 0 0;
+  z-index:-2;
+  display:grid;
+  place-items:center;
+  background:#08090b;
 }
 .hero-apex__media img{
-  object-fit:cover;
-  object-position:center 43%;
-}
-.hero-apex::after{
-  background:
-    linear-gradient(90deg,rgba(7,8,10,.82) 0%,rgba(7,8,10,.68) 29%,rgba(7,8,10,.28) 52%,rgba(7,8,10,.04) 76%),
-    linear-gradient(0deg,rgba(7,8,10,.28),transparent 38%);
-}
-.hero-apex__grid{
   display:block;
   width:100%;
-  max-width:var(--maxw);
-  margin:0 auto;
-  padding:0 clamp(24px,7vw,112px);
+  height:100%;
+  max-width:none;
+  object-fit:contain;
+  object-position:center center;
 }
-.hero-apex__copy{max-width:570px}
+.hero-apex::after{
+  content:"";
+  position:absolute;
+  inset:calc(var(--header-h) + 10px) 0 0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(5,6,8,.62) 0%,rgba(5,6,8,.42) 34%,rgba(5,6,8,.15) 60%,rgba(5,6,8,0) 84%);
+}
+.hero-apex__grid{
+  position:absolute;
+  inset:calc(var(--header-h) + 10px) 0 0;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:30px clamp(28px,8vw,128px) 42px;
+}
+.hero-apex__copy{max-width:610px}
+.hero-apex__eyebrow{
+  display:block;
+  margin:0 0 18px;
+  color:#f0444d;
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
 .hero-apex__title{
-  max-width:9ch;
+  max-width:8.5ch;
+  margin:0 0 22px;
+  color:#ffffff;
   font-family:var(--font-display);
-  font-size:clamp(3.25rem,6.1vw,5.65rem);
+  font-size:clamp(3.5rem,6.5vw,6.2rem);
   font-style:normal;
   font-weight:800;
-  line-height:.98;
-  letter-spacing:-.045em;
-  margin:0 0 24px;
+  line-height:.91;
+  letter-spacing:-.055em;
   text-wrap:balance;
 }
 .hero-apex__title span{
-  color:#fff;
   display:inline-block;
-  position:relative;
+  color:#ffffff;
 }
 .hero-apex__title span::after{
   content:"";
   display:block;
-  width:54px;
+  width:58px;
   height:5px;
-  margin-top:13px;
+  margin-top:15px;
   border-radius:99px;
-  background:var(--red,#e11d48);
+  background:var(--red,#d71921);
 }
 .hero-apex__lead{
-  max-width:42ch;
+  max-width:43ch;
+  margin:0 0 28px;
   color:rgba(255,255,255,.84);
-  font-size:clamp(1rem,1.25vw,1.12rem);
+  font-size:clamp(1rem,1.2vw,1.12rem);
   line-height:1.65;
-  margin:0 0 30px;
 }
-.hero-apex__actions{gap:12px;margin-top:0}
+.hero-apex__actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:0;
+}
 .hero-apex__actions .btn{
-  min-width:184px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-width:190px;
   min-height:54px;
-  border-radius:6px;
-  font-size:.92rem;
+  padding:0 22px;
+  border-radius:7px;
+  font-size:.94rem;
   font-weight:700;
 }
 .hero-apex__primary{
-  background:var(--red,#e11d48);
-  border-color:var(--red,#e11d48);
-  color:#fff;
+  border:1px solid var(--red,#d71921);
+  background:var(--red,#d71921);
+  color:#ffffff;
 }
-.hero-apex__primary span{font-size:1.25rem;line-height:.7;margin-left:8px}
+.hero-apex__primary:hover{
+  border-color:#f0444d;
+  background:#f0444d;
+}
+.hero-apex__primary span{font-size:1.22rem;line-height:1}
 .hero-apex .hero-apex__secondary{
-  background:rgba(8,9,11,.18);
   border:1px solid rgba(255,255,255,.58);
-  color:#fff;
+  background:rgba(8,9,11,.22);
+  color:#ffffff;
 }
 .hero-apex .hero-apex__secondary:hover{
-  background:rgba(255,255,255,.12);
-  border-color:#fff;
+  border-color:#ffffff;
+  background:rgba(255,255,255,.1);
 }
 @media(max-width:700px){
   .hero-apex{
-    min-height:92svh;
-    padding:calc(var(--header-h) + 40px) 0 38px;
-    align-items:end;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    display:flex;
+    flex-direction:column;
   }
-  .hero-apex__media img{object-position:68% center}
+  .hero-apex__media{
+    position:relative;
+    inset:auto;
+    z-index:0;
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:1672 / 941;
+  }
+  .hero-apex__media img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
   .hero-apex::after{
-    background:
-      linear-gradient(0deg,rgba(6,7,9,.96) 0%,rgba(6,7,9,.82) 34%,rgba(6,7,9,.18) 76%,rgba(6,7,9,.06) 100%),
-      linear-gradient(90deg,rgba(6,7,9,.24),transparent 75%);
+    inset:0;
+    z-index:1;
+    background:linear-gradient(0deg,#08090b 0%,rgba(8,9,11,.08) 45%,transparent 100%);
   }
-  .hero-apex__grid{padding:0 22px}
-  .hero-apex__copy{max-width:520px}
-  .hero-apex__title{font-size:clamp(3rem,13vw,4.6rem);margin-bottom:17px}
-  .hero-apex__title span::after{width:42px;height:4px;margin-top:9px}
-  .hero-apex__lead{font-size:.96rem;line-height:1.55;margin-bottom:22px}
+  .hero-apex__grid{
+    position:relative;
+    inset:auto;
+    z-index:2;
+    display:block;
+    padding:24px 22px 34px;
+  }
+  .hero-apex__copy{max-width:100%}
+  .hero-apex__eyebrow{margin-bottom:12px;font-size:.64rem}
+  .hero-apex__title{
+    max-width:9ch;
+    font-size:clamp(2.7rem,10.5vw,3.8rem);
+    line-height:.92;
+    margin-bottom:16px;
+  }
+  .hero-apex__title span::after{width:42px;height:4px;margin-top:10px}
+  .hero-apex__lead{font-size:.95rem;line-height:1.55;margin-bottom:20px}
   .hero-apex__desktop-break{display:none}
-  .hero-apex__actions{flex-wrap:wrap;gap:9px}
-  .hero-apex__actions .btn{min-width:min(100%,190px);min-height:50px}
+  .hero-apex__actions{gap:9px}
+  .hero-apex__actions .btn{min-width:0;flex:1;min-height:50px;padding:0 14px;font-size:.86rem}
 }
