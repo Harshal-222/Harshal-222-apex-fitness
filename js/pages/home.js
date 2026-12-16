@@ -1,23 +1,6 @@
-/* APEX Homepage: Hero video toggle, Featured Brand Drops Carousel, Veg Hub protein strip, Rest Timer & Hydration */
+/* APEX Homepage: Featured Brand Drops Carousel, Veg Hub protein strip, Rest Timer & Hydration */
 (function () {
   var U = FP.util;
-
-  /* 1. Hero Video Play/Pause */
-  var vid = document.getElementById('home-hero-video');
-  var toggleBtn = document.getElementById('hero-video-toggle');
-  if (vid && toggleBtn) {
-    toggleBtn.addEventListener('click', function () {
-      if (vid.paused) {
-        vid.play().catch(function () {});
-        toggleBtn.textContent = 'Pause';
-        toggleBtn.setAttribute('aria-pressed', 'true');
-      } else {
-        vid.pause();
-        toggleBtn.textContent = 'Play';
-        toggleBtn.setAttribute('aria-pressed', 'false');
-      }
-    });
-  }
 
   /* 2. Featured Shop & Brand Drops Carousel (HRX, Nike, Adidas, Puma, Gymshark, UA, Lululemon, Decathlon) */
   var shopTrack = document.getElementById('home-shop-track');
