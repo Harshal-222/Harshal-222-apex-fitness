@@ -1,7 +1,7 @@
 # Data sources and verification
 
 ## Food composition (`data/foods.js`)
-Values are per 100 g in the stated state (dry, cooked or as eaten).
+Values are per 100 g in the stated state (dry, cooked or as eaten). The application currently marks all entries `to-verify` until a row-by-row audit is completed.
 
 | Source | Used for |
 |---|---|

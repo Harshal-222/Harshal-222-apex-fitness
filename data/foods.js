@@ -5,7 +5,7 @@
   FP.data = FP.data || {};
   var USDA = 'USDA FoodData Central', IFCT = 'IFCT 2017 (ICMR-NIN)', BRAND = 'Manufacturer Nutrition Facts';
   function f(id, name, alt, cat, state, diet, kcal, p, c, fat, fib, src, note) {
-    return { id: id, name: name, alt: alt, category: cat, state: state, diet: diet, kcal: kcal, protein: p, carbs: c, fat: fat, fibre: fib, source: src, status: 'verified', note: note || '' };
+    return { id: id, name: name, alt: alt, category: cat, state: state, diet: diet, kcal: kcal, protein: p, carbs: c, fat: fat, fibre: fib, source: src, status: 'to-verify', note: note || '' };
   }
   var PUL = 'Pulses & legumes', SOY = 'Soy products', DAIRY = 'Dairy & eggs', MEAT = 'Poultry & fish', NUTS = 'Nuts, seeds & oils', GRAIN = 'Grains & flours', VEG = 'Vegetables & fruit';
   FP.data.foods = [

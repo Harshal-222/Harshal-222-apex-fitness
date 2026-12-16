@@ -30,7 +30,7 @@
       return tokens.every(function (w) { return hay.indexOf(w) >= 0; });
     });
 
-    cnt.textContent = 'Showing ' + out.length + ' of ' + dishes.length + ' dishes';
+    cnt.textContent = 'Showing ' + out.length + ' of ' + dishes.length + ' dishes · nutrition values are estimates from reference data';
     grid.innerHTML = out.length ? out.map(function (d) {
       var t = N.dishTotals(d, foods, 1);
       var saved = FP.favs && FP.favs.has('dishes', d.id);
@@ -116,7 +116,7 @@
             '<div class="macro-detail-row"><div class="macro-detail-row__head"><span>Dietary Fibre</span><strong>' + stats.fibre.toFixed(1) + ' g</strong></div><div class="macro-detail-row__track"><i style="width:' + Math.min(100, stats.fibre / 30 * 100).toFixed(0) + '%"></i></div></div>' +
             '<div class="macro-detail-row"><div class="macro-detail-row__head"><span>Protein per 100 kcal</span><strong>' + (stats.kcal ? (stats.protein / stats.kcal * 100).toFixed(1) : '0.0') + ' g</strong></div><div class="macro-detail-row__track"><i style="width:' + Math.min(100, (stats.kcal ? stats.protein / stats.kcal * 100 : 0) / 15 * 100).toFixed(0) + '%"></i></div></div>' +
           '</div>' +
-          '<details style="margin-top:var(--s-3)"><summary><strong>Ingredients breakdown (' + perPortion.breakdown.length + ' verified items)</strong></summary>' +
+          '<details style="margin-top:var(--s-3)"><summary><strong>Ingredients breakdown (' + perPortion.breakdown.length + ' reference items)</strong></summary>' +
             '<div class="table-wrap"><table class="table"><thead><tr><th>Ingredient</th><th class="num">Amount</th><th class="num">Protein</th><th class="num">kcal</th><th>Source</th></tr></thead><tbody>' +
             perPortion.breakdown.map(function (b) {
               return '<tr><td>' + U.esc(b.label) + '</td><td class="num">' + Math.round(b.grams) + ' g</td><td class="num">' + b.protein.toFixed(1) + ' g</td><td class="num">' + Math.round(b.kcal) + '</td><td>' + U.esc(b.source) + '</td></tr>';
