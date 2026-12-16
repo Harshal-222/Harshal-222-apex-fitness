@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie calculator | APEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="tools" data-page="" data-env="training">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+<nav class="subnav" aria-label="Tools"><a href="bmi.html">BMI</a><a href="calories.html" aria-current="page">Calories</a><a href="protein.html">Protein</a><a href="macros.html">Macros</a><a href="planner.html">Planner</a><a href="../track/index.html">Progress</a></nav>
+<div class="page__head"><h1>Daily calorie calculator</h1><p>Estimates the calories you burn per day and a target for your goal.</p></div>
+<div class="two-col"><div class="card"><form id="calc-form" novalidate>
+<div class="field"><label for="sex">Sex used by the formula</label><select id="sex" name="sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+<div class="form-grid"><div class="field"><label for="age">Age (years)</label><input id="age" name="age" type="number" inputmode="decimal" step="1"><span class="field__error" data-error="age" aria-live="polite"></span></div> <div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" inputmode="decimal" step="0.1"><span class="field__error" data-error="weight" aria-live="polite"></span></div> <div class="field"><label for="height">Height (cm)</label><input id="height" name="height" type="number" inputmode="decimal" step="0.1"><span class="field__error" data-error="height" aria-live="polite"></span></div></div>
+<div class="field"><label for="activity">Activity level</label><select id="activity" name="activity">
+<option value="sedentary">Sedentary: little or no exercise (x1.2)</option>
+<option value="light">Light: exercise 1 to 3 days a week (x1.375)</option>
+<option value="moderate" selected>Moderate: exercise 3 to 5 days a week (x1.55)</option>
+<option value="high">High: exercise 6 to 7 days a week (x1.725)</option>
+<option value="athlete">Very high: hard training or a physical job (x1.9)</option></select></div>
+<div class="field"><label for="goal">Goal</label><select id="goal" name="goal">
+<option value="lose">Lose fat (about 500 kcal below maintenance)</option>
+<option value="maintain" selected>Maintain weight</option>
+<option value="gain">Gain muscle (about 300 kcal above maintenance)</option></select></div>
+<button class="btn" type="submit">Calculate</button>
+<div class="result" data-result hidden aria-live="polite"></div></form></div>
+<div class="card"><h2>How it works</h2>
+<p>BMR (calories at rest) uses the Mifflin-St Jeor equation: 10 x weight(kg) + 6.25 x height(cm) - 5 x age, then +5 for males or -161 for females. Maintenance is BMR multiplied by the activity factor.</p>
+<p>The 500 kcal deficit and 300 kcal surplus are common starting points, not guarantees. Real needs vary by several hundred calories between people.</p>
+<p class="note">For adults aged 18 to 80. Not for pregnancy, breastfeeding, or medical conditions; ask a doctor or dietitian. Source: Mifflin et al., Am J Clin Nutr, 1990. Your inputs are saved in this browser so the macro calculator can reuse them.</p></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../js/modules/calculators.js"></script>
+<script src="../../js/pages/calories.js"></script></body>
+</html>

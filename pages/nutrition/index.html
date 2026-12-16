@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrition &amp; Dish Explorer | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="nutrition" data-page="" data-env="nutrition">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page page--bleed">
+  <section class="hero-x hero-x--green">
+    <div class="hero-x__media"><figure class="media media--fill"><img data-asset loading="eager" src="../../assets/images/nutrition/diet-healthy-bowl.webp" width="1152" height="864" alt="Balanced vegetarian meal bowl"></figure></div>
+    <div class="hero-x__in">
+      <span class="eyebrow">Nutrition</span>
+      <h1 class="display">Real dishes,<br>honest macros.</h1>
+      <p>Explore Indian and international meals computed directly from USDA FoodData Central and IFCT 2017 ingredient tables, then build your daily menu.</p>
+      <div class="cta-row">
+        <a class="btn" href="#dish-explorer">Browse dishes</a>
+        <a class="btn btn--ghost" href="vegetarian.html">Daily Meal Builder</a>
+        <a class="btn btn--ghost" href="foods.html">Ingredient Database</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="subnav" aria-label="Nutrition">
+      <a href="index.html" aria-current="page">Dish Explorer &amp; Basics</a>
+      <a href="foods.html">Ingredient Database</a>
+      <a href="vegetarian.html">Daily Meal Builder &amp; Veg Hub</a>
+    </nav>
+
+    <!-- Indian & International Dish Discovery -->
+    <section id="dish-explorer" style="margin-bottom:var(--s-6)">
+      <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-3)">
+        <div>
+          <span class="eyebrow">Dish Discovery</span>
+          <h2 style="margin:0">Indian &amp; international meals</h2>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="vegetarian.html#meals">Open Daily Meal Builder →</a>
+      </div>
+
+      <div class="card" style="margin-bottom:var(--s-3)">
+        <div class="controls">
+          <div class="field"><label for="d-q">Search dishes or ingredients</label><input id="d-q" type="search" maxlength="60" placeholder="paneer, dal, salmon, poha"></div>
+          <div class="field"><label for="d-cuisine">Cuisine</label><select id="d-cuisine"><option value="">All cuisines</option><option value="Indian">Indian</option><option value="Mediterranean">Mediterranean</option><option value="International">International</option></select></div>
+          <div class="field"><label for="d-meal">Meal type</label><select id="d-meal"><option value="">All meals</option><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Dinner">Dinner</option><option value="Snack">Snack</option></select></div>
+          <div class="field"><label for="d-diet">Dietary preference</label><select id="d-diet"><option value="">All</option><option value="vegetarian">Vegetarian (incl. vegan)</option><option value="vegan">Vegan</option><option value="eggetarian">Eggetarian</option></select></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--s-2);align-items:center;justify-content:space-between">
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="chip" id="d-highp" aria-pressed="false">High-Protein (≥ 20 g)</button>
+            <button type="button" class="chip" id="d-budget" aria-pressed="false">Budget-Friendly</button>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="d-reset">Reset filters</button>
+        </div>
+      </div>
+
+      <p class="note" id="d-count" aria-live="polite"></p>
+      <div class="grid grid--3" id="dish-grid"></div>
+    </section>
+
+    <!-- Evidence-Based Nutrition Fundamentals -->
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Nutrition topics">
+        <button role="tab" id="t-macros" aria-controls="macros" aria-selected="true">Macronutrients</button>
+        <button role="tab" id="t-hydration" aria-controls="hydration" aria-selected="false">Hydration</button>
+        <button role="tab" id="t-recovery" aria-controls="recovery" aria-selected="false">Recovery</button>
+        <button role="tab" id="t-supplements" aria-controls="supplements" aria-selected="false">Supplements</button>
+      </div>
+      <section role="tabpanel" id="macros" aria-labelledby="t-macros">
+        <div class="card">
+          <h2>Macronutrients</h2>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Nutrient</th><th>Calories per gram</th><th>Primary role</th><th>Whole food sources</th></tr></thead><tbody>
+          <tr><td>Protein</td><td>4 kcal</td><td>Muscle protein synthesis and tissue repair</td><td>Dals, soya, paneer, curd, tofu, eggs, poultry</td></tr>
+          <tr><td>Carbohydrate</td><td>4 kcal</td><td>Primary fuel for high-output training and cognition</td><td>Rice, whole wheat roti, oats, poha, fruit, pulses</td></tr>
+          <tr><td>Fat</td><td>9 kcal</td><td>Hormone synthesis and fat-soluble vitamin uptake</td><td>Nuts, seeds, olive oil, ghee, avocado, dairy</td></tr></tbody></table></div>
+          <p style="margin-top:var(--s-3)">Use the <a href="../tools/macros.html"><u>macro calculator</u></a> to estimate your personal daily targets.</p>
+        </div>
+      </section>
+      <section role="tabpanel" id="hydration" aria-labelledby="t-hydration" hidden>
+        <div class="card">
+          <h2>Hydration</h2>
+          <p>The European Food Safety Authority sets adequate total water intake, from drinks and food combined, at about 2.5 litres per day for adult men and 2.0 litres for women in moderate conditions, with roughly a fifth coming from food.</p>
+          <p>Heat, prolonged sessions, and heavy sweating increase fluid needs. Pale-yellow urine and absence of thirst are practical everyday checks.</p>
+        </div>
+      </section>
+      <section role="tabpanel" id="recovery" aria-labelledby="t-recovery" hidden>
+        <div class="card">
+          <h2>Recovery</h2>
+          <p><strong>Sleep.</strong> Consensus statements recommend adults sleep at least 7 hours regularly.</p>
+          <p><strong>Protein distribution.</strong> Aim for 0.25 to 0.4 g of protein per kg body weight across main meals through the day.</p>
+          <p><strong>Carbohydrate replenishment.</strong> Matters most after long sessions or when training multiple times in a day.</p>
+        </div>
+      </section>
+      <section role="tabpanel" id="supplements" aria-labelledby="t-supplements" hidden>
+        <div class="split">
+          <div class="card">
+            <h2>Supplements: food first</h2>
+            <p>Most daily targets can be reached with whole meals. Protein powders are simply convenient when cooking is impractical, and vegans are advised to supplement vitamin B12.</p>
+            <ul><li>Check ingredient panels and per-serving scoop weight.</li><li>Prefer products tested by an independent third party (Informed Choice or Labdoor).</li><li>Consult a clinician or registered dietitian if you manage medical conditions.</li></ul>
+          </div>
+          <figure class="media media--round"><img data-asset loading="lazy" src="../../assets/images/nutrition/diet-supplements.webp" width="1152" height="864" alt="Protein tubs and shaker bottle"></figure>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Dish Nutritional Info Modal (Nutritional Info Reference Inspired) -->
+<div class="modal-backdrop" id="dish-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dm-title">
+    <div class="modal__head">
+      <div>
+        <span class="eyebrow" id="dm-meta"></span>
+        <h2 id="dm-title" style="margin:0"></h2>
+      </div>
+      <button type="button" class="icon-btn" id="dm-close" aria-label="Close dish details">✕</button>
+    </div>
+    <div id="dm-body"></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../data/foods.js"></script>
+<script src="../../data/dishes.js"></script>
+<script src="../../js/modules/nutrition.js"></script>
+<script src="../../js/components/tabs.js"></script>
+<script src="../../js/pages/nutrition-dishes.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account &amp; Backup | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
+</head>
+<body data-root="../" data-section="account" data-page="" data-env="home">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+<div class="page__head"><span class="eyebrow">Account</span><h1>Profile &amp; Backup</h1><p>Manage your APEX profile, fitness goal, and local browser backup. All logs and preferences stay private on this device.</p></div>
+<div class="card" id="profile-card" hidden style="max-width:560px;margin-bottom:var(--s-3)"><h2>Signed-in profile</h2><p data-who></p><div class="cta-row"><a class="btn btn--sm" href="track/index.html">Export backup JSON</a><button class="btn btn--ghost btn--sm" type="button" id="signout">Sign out</button></div></div>
+<div class="card" style="max-width:560px"><form id="register-form" novalidate>
+<div class="field"><label for="a-name">Full name</label><input id="a-name" name="name" type="text" placeholder="Aarav Sharma"><span class="field__error" data-error="name" aria-live="polite"></span></div>
+<div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" placeholder="you@example.com"><span class="field__error" data-error="email" aria-live="polite"></span></div>
+<div class="field"><label for="a-goal">Primary goal</label><select id="a-goal" name="goal"><option value="Build strength">Build strength</option><option value="Lean muscle &amp; hypertrophy">Lean muscle &amp; hypertrophy</option><option value="Fat loss &amp; conditioning">Fat loss &amp; conditioning</option><option value="Vegetarian performance">Vegetarian performance</option></select></div>
+<button class="btn" type="submit">Save account</button><p class="msg" data-msg role="status"></p></form></div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/core/storage.js"></script>
+<script src="../js/core/layout.js"></script>
+<script src="../js/core/utils.js"></script>
+<script src="../js/pages/forms.js"></script></body>
+</html>

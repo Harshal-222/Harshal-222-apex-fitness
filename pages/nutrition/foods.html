@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingredient Database | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="foods" data-page="" data-env="nutrition">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+  <nav class="subnav" aria-label="Nutrition">
+    <a href="index.html">Dish Explorer &amp; Basics</a>
+    <a href="foods.html" aria-current="page">Ingredient Database</a>
+    <a href="vegetarian.html">Daily Meal Builder &amp; Veg Hub</a>
+  </nav>
+  <div class="page__head">
+    <span class="eyebrow">Food Composition</span>
+    <h1>Ingredient Database</h1>
+    <p>Search, filter, scale to any gram weight, and compare whole ingredients side by side using USDA FoodData Central and IFCT 2017 tables.</p>
+  </div>
+
+  <div id="foods-app">
+    <div class="card" style="margin-bottom:var(--s-3)">
+      <div class="controls" style="margin-bottom:0">
+        <div class="field"><label for="f-q">Search</label><input id="f-q" type="search" maxlength="60" placeholder="paneer, dal, chicken, oats"></div>
+        <div class="field"><label for="f-cat">Category</label><select id="f-cat"><option value="">All categories</option></select></div>
+        <div class="field"><label for="f-sort">Sort by</label><select id="f-sort"><option value="name">Name</option><option value="protein">Most protein</option><option value="density">Most protein per calorie</option><option value="kcal">Fewest calories</option></select></div>
+        <div class="field"><label for="f-amount">Amount (g)</label><input id="f-amount" type="number" value="100" min="1" max="2000" inputmode="decimal"><span class="field__error" id="f-amount-err" aria-live="polite"></span></div>
+        <div class="field field--check" style="align-self:end"><input id="f-vegan" type="checkbox"><label for="f-vegan">Vegan only</label></div>
+        <div class="field" style="align-self:end"><button class="btn btn--ghost" type="button" id="f-reset">Reset</button></div>
+      </div>
+    </div>
+    <p class="note" id="f-count" aria-live="polite"></p>
+    <div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Compare</th><th>Food</th>
+    <th class="num">Protein (g)</th><th class="num">kcal</th><th class="num">Carbs (g)</th><th class="num">Fat (g)</th><th class="num">Fibre (g)</th><th class="num">Protein / 100 kcal</th><th>Source</th></tr></thead>
+    <tbody id="f-rows"></tbody></table></div><p class="note" id="f-amount-head" style="margin-top:var(--s-2)"></p></div>
+    <div class="card" style="margin-top:var(--s-3)"><h2>Side-by-side comparison</h2><div id="f-compare"></div></div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../data/foods.js"></script>
+<script src="../../js/modules/nutrition.js"></script>
+<script src="../../js/pages/foods.js"></script>
+</body>
+</html>

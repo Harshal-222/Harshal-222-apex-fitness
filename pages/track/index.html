@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress &amp; Personal Records | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="track" data-page="" data-env="training">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+  <nav class="subnav" aria-label="Tracking">
+    <a href="index.html" aria-current="page">Overview &amp; PRs</a>
+    <a href="weight.html">Weight</a>
+    <a href="measurements.html">Measurements</a>
+    <a href="exercise-log.html">Exercise log</a>
+    <a href="goals.html">Goals</a>
+  </nav>
+  <div class="page__head">
+    <span class="eyebrow">Progress</span>
+    <h1>Performance &amp; Records</h1>
+    <p>Activity streaks, personal records, body weight trends, and training volume computed directly from your browser logs.</p>
+  </div>
+  <div id="dash">
+    <div class="stats">
+      <div class="card stat"><strong id="s-weight">—</strong><span>Latest weight</span></div>
+      <div class="card stat"><strong id="s-streak">0 d</strong><span>Current streak</span></div>
+      <div class="card stat"><strong id="s-sessions">0</strong><span>Logged sets</span></div>
+      <div class="card stat"><strong id="s-days">0</strong><span>Active days</span></div>
+      <div class="card stat"><strong id="s-volume">0 kg</strong><span>Total volume lifted</span></div>
+      <div class="card stat"><strong id="s-goals">0</strong><span>Active goals</span></div>
+    </div>
+    <p class="note" id="s-change" style="margin-bottom:var(--s-4)"></p>
+
+    <!-- Activity Heatmap Calendar (inspired by Journaling Ritual reference) -->
+    <div class="heatmap-card" style="margin-bottom:var(--s-4)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:var(--s-3)">
+        <div>
+          <h2 style="margin:0">Activity consistency</h2>
+          <p class="note" style="margin:4px 0 0" id="heatmap-range">Last 16 weeks of training logs</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted)">
+          <span>Less</span>
+          <span class="heatmap__cell"></span>
+          <span class="heatmap__cell" data-level="1"></span>
+          <span class="heatmap__cell" data-level="2"></span>
+          <span class="heatmap__cell" data-level="3"></span>
+          <span>More</span>
+        </div>
+      </div>
+      <div class="heatmap">
+        <div class="heatmap__days" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="heatmap__grid" id="activity-heatmap" role="img" aria-label="16-week training activity calendar"></div>
+      </div>
+    </div>
+
+    <!-- Personal Records (PRs) -->
+    <div class="card" style="margin-bottom:var(--s-4)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:var(--s-3)">
+        <div>
+          <h2 style="margin:0">Personal records</h2>
+          <p class="note" style="margin:4px 0 0">Heaviest load and Epley estimated 1RM per logged movement.</p>
+        </div>
+        <a class="btn btn--sm" href="exercise-log.html">Log a workout</a>
+      </div>
+      <div class="pr-grid" id="pr-grid"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card"><h2>Weight trend</h2><div class="chart" id="chart"></div></div>
+      <div class="card"><h2>Training days per week</h2><div class="chart" id="week-chart"></div></div>
+    </div>
+
+    <div class="card" style="margin-top:var(--s-4)">
+      <h2>Backup &amp; portability</h2>
+      <p class="note">Your data is stored locally in this browser. Export a JSON file anytime to back it up or move it to another device.</p>
+      <div class="cta-row">
+        <button class="btn" type="button" id="export-btn">Export JSON backup</button>
+        <label class="btn btn--ghost" for="import-file" style="cursor:pointer">Import backup</label>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <button class="btn btn--ghost" type="button" id="clear-btn">Delete all</button>
+      </div>
+      <p class="status" data-status role="status"></p>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../js/core/tracker.js"></script>
+<script src="../../js/components/chart.js"></script>
+<script src="../../js/pages/track-dashboard.js"></script>
+</body>
+</html>

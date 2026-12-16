@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Meal Builder &amp; Veg Hub | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="vegetarian" data-page="" data-env="nutrition">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page page--bleed">
+  <section class="hero-x hero-x--green">
+    <div class="hero-x__media"><figure class="media media--fill"><img data-asset loading="eager" src="../../assets/images/nutrition/diet-hero-vegetarian.webp" width="1344" height="756" alt="Indian vegetarian protein meal"></figure></div>
+    <div class="hero-x__in">
+      <span class="eyebrow">Daily Meal Builder &amp; Veg Hub</span>
+      <h1 class="display">Plan your day<br>by macro &amp; rupee.</h1>
+      <p>Combine Indian and global dishes with whole ingredients, adjust portions live across four meal slots, and compare protein cost per kilogram.</p>
+      <div class="cta-row"><a class="btn" href="#meals">Open Meal Builder</a><a class="btn btn--ghost" href="../tools/protein.html">Protein calculator</a></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="subnav" aria-label="Nutrition">
+      <a href="index.html">Dish Explorer &amp; Basics</a>
+      <a href="foods.html">Ingredient Database</a>
+      <a href="vegetarian.html" aria-current="page">Daily Meal Builder &amp; Veg Hub</a>
+    </nav>
+
+    <div id="hub" data-tabs>
+      <div class="tabs" role="tablist" aria-label="Meal builder and plant protein sections">
+        <button role="tab" id="t-meals" aria-controls="meals" aria-selected="true">Daily Meal Builder</button>
+        <button role="tab" id="t-ranking" aria-controls="ranking" aria-selected="false">Protein Density</button>
+        <button role="tab" id="t-budget" aria-controls="budget" aria-selected="false">Rupee Cost Tool</button>
+        <button role="tab" id="t-overview" aria-controls="overview" aria-selected="false">Plant Guidance</button>
+        <button role="tab" id="t-pairing" aria-controls="pairing" aria-selected="false">Food Pairing</button>
+      </div>
+
+      <!-- TAB 1: Interactive 4-Slot Daily Meal Builder -->
+      <section role="tabpanel" id="meals" aria-labelledby="t-meals">
+        <div class="card" style="margin-bottom:var(--s-4)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:var(--s-3)">
+            <div>
+              <h2 style="margin:0">Your daily meal plan</h2>
+              <p class="note" style="margin:4px 0 0">Add full dishes or single ingredients, then adjust portions live.</p>
+            </div>
+            <button class="btn btn--ghost btn--sm" type="button" id="b-clear">Clear day</button>
+          </div>
+
+          <div class="controls">
+            <div class="field"><label for="b-slot">Meal slot</label><select id="b-slot"><option value="Breakfast">Breakfast</option><option value="Lunch">Lunch</option><option value="Snack">Snack</option><option value="Dinner">Dinner</option></select></div>
+            <div class="field"><label for="b-dish">Add a dish</label><select id="b-dish"></select></div>
+            <div class="field"><label for="b-mult">Portion</label><select id="b-mult"><option value="0.5">0.5×</option><option value="1" selected>1× Standard</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+            <div class="field" style="align-self:end"><button class="btn btn--sm" type="button" id="b-add-dish">Add dish</button></div>
+          </div>
+
+          <div class="controls" style="padding-top:var(--s-2);border-top:1px solid var(--line)">
+            <div class="field"><label for="b-food">Or add a single ingredient</label><select id="b-food"></select></div>
+            <div class="field"><label for="b-grams">Weight (g)</label><input id="b-grams" type="number" inputmode="decimal" min="1" max="2000" placeholder="100"><span class="field__error" id="b-grams-err" aria-live="polite"></span></div>
+            <div class="field"><label for="b-kcal">Daily calorie target</label><input id="b-kcal" type="number" inputmode="decimal" placeholder="2200"></div>
+            <div class="field"><label for="b-protein">Daily protein target (g)</label><input id="b-protein" type="number" inputmode="decimal" placeholder="130"></div>
+          </div>
+          <p class="field__error" id="b-target-err" aria-live="polite"></p>
+          <button class="btn btn--ghost btn--sm" type="button" id="b-add">Add ingredient</button>
+
+          <div class="grid grid--2" id="b-slots-out" style="margin-top:var(--s-4)"></div>
+          <div id="b-totals" class="result" aria-live="polite" style="margin-top:var(--s-4)"></div>
+        </div>
+
+        <h2 style="margin-bottom:var(--s-3)">Reference day templates</h2>
+        <div id="plans-out"></div>
+      </section>
+
+      <!-- TAB 2: Protein Density -->
+      <section role="tabpanel" id="ranking" aria-labelledby="t-ranking" hidden>
+        <div class="card">
+          <div class="controls">
+            <div class="field"><label for="r-metric">Rank by</label><select id="r-metric"><option value="g">Protein per 100 g</option><option value="kcal">Protein per 100 calories</option></select></div>
+            <div class="field"><label for="r-state">Food state</label><select id="r-state"><option value="dry">Dry or raw, as bought</option><option value="cooked">Cooked</option><option value="ready">Ready to eat</option><option value="all">All</option></select></div>
+          </div>
+          <div id="r-list"></div>
+          <p class="note">Compare foods in the same preparation state. Dry foods appear higher per 100 g because cooking adds water.</p>
+        </div>
+      </section>
+
+      <!-- TAB 3: Rupee Budget Calculator -->
+      <section role="tabpanel" id="budget" aria-labelledby="t-budget" hidden>
+        <div class="card">
+          <h2>Protein per rupee calculator</h2>
+          <p>Enter local prices per kg (or per litre for milk) in INR to see which foods deliver 20 g of protein at the lowest cost.</p>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Food</th><th>Price per kg (INR)</th></tr></thead><tbody id="b-rows"></tbody></table></div>
+          <p class="status" id="b-err" role="status"></p><div id="b-out"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Plant Guidance -->
+      <section role="tabpanel" id="overview" aria-labelledby="t-overview" hidden>
+        <div class="grid grid--2">
+          <div class="card card--feature">
+            <h2>Building muscle on vegetarian nutrition</h2>
+            <p>Total daily protein, sufficient energy, progressive resistance training, and dietary variety drive results. Use the <a href="../tools/protein.html"><u>protein calculator</u></a> to find your daily range.</p>
+            <p class="note">Use the Vegan filter inside the <a href="foods.html"><u>Ingredient Database</u></a> or <a href="index.html"><u>Dish Explorer</u></a> to exclude dairy.</p>
+          </div>
+          <div class="card">
+            <h2>Key micronutrients</h2>
+            <ul>
+              <li><strong>Vitamin B12:</strong> Dairy contributes some B12; vegans require fortified foods or a B12 supplement.</li>
+              <li><strong>Iron:</strong> Pair plant iron sources (spinach, chana, dals) with vitamin C from lemon or tomatoes.</li>
+              <li><strong>Omega-3:</strong> Flaxseed and chia provide ALA; algae-derived DHA/EPA supplements can bridge conversion gaps.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Food Pairing -->
+      <section role="tabpanel" id="pairing" aria-labelledby="t-pairing" hidden>
+        <div class="card">
+          <h2>Complementary food pairing</h2>
+          <p>Combining cereals and pulses across the day balances lysine and methionine intake for a complete amino acid profile.</p>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Classic pairing</th><th>Combination</th></tr></thead><tbody>
+          <tr><td>Dal and rice</td><td>Pulse + cereal</td></tr>
+          <tr><td>Rajma and brown rice</td><td>Pulse + whole grain</td></tr>
+          <tr><td>Chole and whole wheat roti</td><td>Pulse + wheat</td></tr>
+          <tr><td>Moong khichdi</td><td>Pulse + rice in one pot</td></tr>
+          <tr><td>Roti with curd or paneer</td><td>Dairy + wheat protein</td></tr>
+          <tr><td>Peanut butter on multigrain toast</td><td>Legume + cereal</td></tr></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../data/foods.js"></script>
+<script src="../../data/dishes.js"></script>
+<script src="../../data/meal-plans.js"></script>
+<script src="../../js/modules/nutrition.js"></script>
+<script src="../../js/components/tabs.js"></script>
+<script src="../../js/pages/veg-hub.js"></script>
+</body>
+</html>

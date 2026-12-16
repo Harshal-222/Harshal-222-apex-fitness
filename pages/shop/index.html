@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="shop" data-page="" data-env="market">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page page--bleed">
+  <section class="hero-x hero-x--blue">
+    <div class="hero-x__media"><figure class="media media--fill"><img data-asset loading="eager" src="../../assets/images/products/shop-products-banner.webp" width="1344" height="756" alt="Strength training equipment showcase"></figure></div>
+    <div class="hero-x__in">
+      <span class="eyebrow">Shop</span>
+      <h1 class="display">Equipment built<br>to last.</h1>
+      <p>Performance apparel, footwear, supplements, and strength hardware.</p>
+    </div>
+  </section>
+
+  <div class="wrap" id="catalog">
+    <nav class="subnav" aria-label="Shop & Local">
+      <a href="index.html" aria-current="page">Equipment Shop</a>
+      <a href="../discover/index.html">Indore Gyms &amp; Coaches</a>
+      <a href="../memberships/index.html">Membership Comparer</a>
+    </nav>
+
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Shop sections">
+        <button role="tab" id="t-listings" aria-controls="listings" aria-selected="true">Equipment Catalog</button>
+        <button role="tab" id="t-guides" aria-controls="guides" aria-selected="false">Buying Guides</button>
+        <button role="tab" id="t-compare" aria-controls="compare" aria-selected="false">Side-by-Side Comparison</button>
+      </div>
+
+      <!-- TAB 1: Real Merchant Product Discovery -->
+      <section role="tabpanel" id="listings" aria-labelledby="t-listings">
+        <div class="chips" id="brand-stores-row" aria-label="Official brand stores" style="margin-top:0"></div>
+        <div class="card" style="margin-bottom:var(--s-3)">
+          <div class="controls">
+            <div class="field"><label for="p-q">Search gear</label><input id="p-q" type="search" maxlength="60" placeholder="dumbbells, metcon, bench, whey"></div>
+            <div class="field"><label for="p-cat">Category</label><select id="p-cat"><option value="">All categories</option></select></div>
+            <div class="field"><label for="p-brand">Brand</label><select id="p-brand"><option value="">All brands</option></select></div>
+            <div class="field"><label for="p-sort">Sort by</label><select id="p-sort"><option value="featured">Featured</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="name">Name (A–Z)</option></select></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <span class="note" id="p-count" aria-live="polite"></span>
+            <button type="button" class="btn btn--ghost btn--sm" id="p-reset">Reset filters</button>
+          </div>
+        </div>
+
+        <div class="grid grid--3" id="prod-list"></div>
+
+        <div class="compare-tray" id="compare-tray" hidden>
+          <span id="compare-tray-text" style="font-weight:600"></span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn--sm" id="compare-open-btn">Compare selected</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="compare-clear-btn">Clear</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Buying Guides -->
+      <section role="tabpanel" id="guides" aria-labelledby="t-guides" hidden>
+        <div class="card" style="margin-bottom:var(--s-3)">
+          <div class="controls" style="margin-bottom:0">
+            <div class="field"><label for="eq-q">Search buying guides</label><input id="eq-q" type="search" maxlength="60" placeholder="dumbbells, shoes, bands"></div>
+            <div class="field"><label for="eq-cat">Category</label><select id="eq-cat"><option value="">All</option></select></div>
+          </div>
+        </div>
+        <p class="note" id="eq-count" aria-live="polite"></p>
+        <div class="grid grid--3" id="eq-list"></div>
+      </section>
+
+      <!-- TAB 3: Interactive Comparison Matrix -->
+      <section role="tabpanel" id="compare" aria-labelledby="t-compare" hidden>
+        <div class="card" style="margin-bottom:var(--s-3)">
+          <h2>Selected product comparison</h2>
+          <p class="note">Select 2 to 3 items in the Equipment Catalog to compare specifications and INR pricing side by side.</p>
+          <div id="prod-compare-out"></div>
+        </div>
+        <div class="card">
+          <h2>Equipment format reference</h2>
+          <div class="table-wrap"><table class="table"><thead><tr><th>Choice</th><th>Often suits</th><th>Trade-off</th></tr></thead><tbody>
+          <tr><td>Fixed dumbbells</td><td>Dedicated gyms and quick drop-sets</td><td>Requires rack space for a full weight run</td></tr>
+          <tr><td>Adjustable dumbbells</td><td>Home apartments with limited floor space</td><td>Spinlock or dial adjustments add transition time</td></tr>
+          <tr><td>Loop bands</td><td>Pull-up assistance, glute work &amp; warm-ups</td><td>Resistance curve varies with stretch length</td></tr>
+          <tr><td>Tube bands with handles</td><td>Rows, presses, and lateral raises</td><td>Carabiners and foam handles wear over time</td></tr>
+          <tr><td>Flat bench</td><td>Basic pressing and dumbbell rowing</td><td>No incline or military press angles</td></tr>
+          <tr><td>7-angle FID bench</td><td>Full upper-body &amp; decline progression</td><td>Heavier footprint and steel frame</td></tr></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Product Details Modal -->
+<div class="modal-backdrop" id="prod-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal__head">
+      <div>
+        <span class="eyebrow" id="pm-brand"></span>
+        <h2 id="pm-title" style="margin:0"></h2>
+      </div>
+      <button type="button" class="icon-btn" id="pm-close" aria-label="Close product details">✕</button>
+    </div>
+    <div id="pm-body"></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../data/equipment.js"></script>
+<script src="../../data/products.js"></script>
+<script src="../../js/pages/shop.js"></script>
+<script src="../../js/components/tabs.js"></script>
+</body>
+</html>

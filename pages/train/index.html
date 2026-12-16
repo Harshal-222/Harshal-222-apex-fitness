@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="train" data-page="" data-env="training">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main" class="page page--bleed">
+  <section class="hero-x">
+    <div class="hero-x__media">
+      <figure class="media media--fill">
+        <img data-asset loading="eager" src="../../assets/images/training/training-strength.webp" width="1152" height="864" alt="Lifter preparing a barbell in a dark training studio">
+      </figure>
+    </div>
+    <div class="hero-x__in">
+      <span class="eyebrow">Training Lab</span>
+      <h1 class="display">Train with precision.</h1>
+      <p>Inspect 3D muscle and skeletal anatomy with live callouts, browse form-verified exercises, and build structured weekly splits.</p>
+      <div class="cta-row">
+        <a class="btn" href="#library">Browse exercises</a>
+        <a class="btn btn--ghost" href="../tools/planner.html">Weekly planner</a>
+        <a class="btn btn--ghost" href="../track/index.html">Progress &amp; PRs</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="subnav" aria-label="Training tools">
+      <a href="index.html" aria-current="page">Anatomy &amp; Exercises</a>
+      <a href="../tools/planner.html">Workout Planner</a>
+      <a href="../track/exercise-log.html">Workout Logger</a>
+      <a href="../track/index.html">Progress &amp; PRs</a>
+    </nav>
+
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Training sections">
+        <button role="tab" id="t-library" aria-controls="library" aria-selected="true">3D Anatomy &amp; Exercises</button>
+        <button role="tab" id="t-routines" aria-controls="routines" aria-selected="false">Training Splits</button>
+        <button role="tab" id="t-guides" aria-controls="guides" aria-selected="false">Discipline Guides</button>
+        <button role="tab" id="t-demos" aria-controls="demos" aria-selected="false">Form Video Vault</button>
+      </div>
+
+      <!-- TAB 1: Interactive 3D Anatomy + Muscle Map + Exercise Library -->
+      <section role="tabpanel" id="library" aria-labelledby="t-library">
+        <div class="two-col" style="margin-bottom:var(--s-5)">
+          <div style="display:grid;gap:var(--s-3)">
+            <div>
+              <span class="eyebrow">Interactive 3D Lab</span>
+              <h2>Muscle &amp; skeletal anatomy</h2>
+              <p class="note">Click any muscle or bone, choose a focus preset, or zoom in closely to pin an anatomical label with a leader line.</p>
+            </div>
+            <div data-anatomy3d></div>
+            <div class="ipod-deck ipod-deck--split" data-ipod-deck="turntable">
+              <div class="ipod-screen" style="min-height:135px">
+                <div>
+                  <div class="ipod-screen__top"><span data-ipod-tag>TURNTABLE · 3D VIEW</span><span><span class="n-dot" style="margin-right:4px"></span>3D SYNC</span></div>
+                  <div class="ipod-screen__val" data-ipod-val>0°</div>
+                  <p class="ipod-screen__sub" data-ipod-sub>Drag dial to rotate 3D model · Press center to switch Muscle / Skeleton / X-Ray</p>
+                </div>
+              </div>
+              <div class="ipod-wheel" role="application" aria-label="3D Turntable Dial">
+                <div class="ipod-wheel__ticks"></div>
+                <button type="button" class="ipod-wheel__btn ipod-wheel__btn--top" data-wheel-act="menu">Reset</button>
+                <button type="button" class="ipod-wheel__btn ipod-wheel__btn--left" data-wheel-act="prev" aria-label="Rotate left">&#9664;</button>
+                <button type="button" class="ipod-wheel__btn ipod-wheel__btn--right" data-wheel-act="next" aria-label="Rotate right">&#9654;</button>
+                <button type="button" class="ipod-wheel__btn ipod-wheel__btn--bottom" data-wheel-act="play">Mode</button>
+                <button type="button" class="ipod-wheel__center">Cycle</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:var(--s-3)">
+            <div>
+              <span class="eyebrow">Target Filter</span>
+              <h2>Muscle group selector</h2>
+              <p class="note">Tap any region on the front/back map or select a muscle group below to focus the 3D camera and filter movements.</p>
+              <div class="bodymap card">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 430" role="group" aria-label="Front muscle map">
+                  <title>Front muscle map</title>
+                  <g class="anat-base" fill="#cfcfcf"><circle cx="100" cy="28" r="18"/><rect x="91" y="44" width="18" height="16" rx="4"/><path d="M62 62 Q100 54 138 62 L134 190 L66 190 Z"/><path d="M66 186 L134 186 L128 214 L72 214 Z"/><path d="M48 66 Q36 90 34 130 L32 186 L50 188 L56 134 Q60 100 64 74 Z"/><path d="M48 66 Q36 90 34 130 L32 186 L50 188 L56 134 Q60 100 64 74 Z" transform="translate(200 0) scale(-1 1)"/><path d="M72 212 L99 212 L96 406 L78 406 Q70 300 72 212 Z"/><path d="M72 212 L99 212 L96 406 L78 406 Q70 300 72 212 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Shoulders" tabindex="0" role="button" aria-label="Shoulders"><path d="M50 68 Q48 56 64 58 Q74 62 72 78 Q58 80 50 68 Z"/><path d="M50 68 Q48 56 64 58 Q74 62 72 78 Q58 80 50 68 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Chest" tabindex="0" role="button" aria-label="Chest"><path d="M98 70 L98 112 Q80 118 68 106 Q66 86 76 76 Q88 68 98 70 Z"/><path d="M98 70 L98 112 Q80 118 68 106 Q66 86 76 76 Q88 68 98 70 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Arms" tabindex="0" role="button" aria-label="Arms"><path d="M48 80 Q40 100 42 126 L56 128 Q60 104 62 84 Q54 78 48 80 Z"/><path d="M48 80 Q40 100 42 126 L56 128 Q60 104 62 84 Q54 78 48 80 Z" transform="translate(200 0) scale(-1 1)"/><path d="M42 132 Q36 160 36 184 L50 186 Q56 160 56 134 Z"/><path d="M42 132 Q36 160 36 184 L50 186 Q56 160 56 134 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Core" tabindex="0" role="button" aria-label="Core"><path d="M84 116 L116 116 L114 186 L86 186 Z"/></g>
+                  <g class="mz" data-muscle="Legs" tabindex="0" role="button" aria-label="Legs"><path d="M76 214 Q70 260 76 300 L96 300 Q100 256 98 214 Z"/><path d="M76 214 Q70 260 76 300 L96 300 Q100 256 98 214 Z" transform="translate(200 0) scale(-1 1)"/><path d="M78 308 Q72 350 78 398 L92 398 Q98 350 94 308 Z"/><path d="M78 308 Q72 350 78 398 L92 398 Q98 350 94 308 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 430" role="group" aria-label="Back muscle map">
+                  <title>Back muscle map</title>
+                  <g class="anat-base" fill="#cfcfcf"><circle cx="100" cy="28" r="18"/><rect x="91" y="44" width="18" height="16" rx="4"/><path d="M62 62 Q100 54 138 62 L134 190 L66 190 Z"/><path d="M66 186 L134 186 L128 214 L72 214 Z"/><path d="M48 66 Q36 90 34 130 L32 186 L50 188 L56 134 Q60 100 64 74 Z"/><path d="M48 66 Q36 90 34 130 L32 186 L50 188 L56 134 Q60 100 64 74 Z" transform="translate(200 0) scale(-1 1)"/><path d="M72 212 L99 212 L96 406 L78 406 Q70 300 72 212 Z"/><path d="M72 212 L99 212 L96 406 L78 406 Q70 300 72 212 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Shoulders" tabindex="0" role="button" aria-label="Shoulders"><path d="M50 68 Q48 56 64 58 Q74 62 72 78 Q58 80 50 68 Z"/><path d="M50 68 Q48 56 64 58 Q74 62 72 78 Q58 80 50 68 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Back" tabindex="0" role="button" aria-label="Back"><path d="M100 52 L74 64 L84 92 L100 90 Z"/><path d="M100 52 L74 64 L84 92 L100 90 Z" transform="translate(200 0) scale(-1 1)"/><path d="M100 96 L82 98 Q68 118 76 154 L100 172 Z"/><path d="M100 96 L82 98 Q68 118 76 154 L100 172 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Arms" tabindex="0" role="button" aria-label="Arms"><path d="M48 80 Q40 100 42 126 L56 128 Q60 104 62 84 Q54 78 48 80 Z"/><path d="M48 80 Q40 100 42 126 L56 128 Q60 104 62 84 Q54 78 48 80 Z" transform="translate(200 0) scale(-1 1)"/><path d="M42 132 Q36 160 36 184 L50 186 Q56 160 56 134 Z"/><path d="M42 132 Q36 160 36 184 L50 186 Q56 160 56 134 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Glutes" tabindex="0" role="button" aria-label="Glutes"><path d="M98 192 Q80 186 74 200 Q72 218 90 226 Q98 224 98 216 Z"/><path d="M98 192 Q80 186 74 200 Q72 218 90 226 Q98 224 98 216 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                  <g class="mz" data-muscle="Legs" tabindex="0" role="button" aria-label="Legs"><path d="M76 230 Q70 268 76 300 L96 300 Q100 264 98 230 Z"/><path d="M76 230 Q70 268 76 300 L96 300 Q100 264 98 230 Z" transform="translate(200 0) scale(-1 1)"/><path d="M78 308 Q72 350 78 398 L92 398 Q98 350 94 308 Z"/><path d="M78 308 Q72 350 78 398 L92 398 Q98 350 94 308 Z" transform="translate(200 0) scale(-1 1)"/></g>
+                </svg>
+              </div>
+              <div class="chips" id="muscle-chips" aria-label="Muscle groups"></div>
+            </div>
+
+            <div class="grid grid--2">
+              <div class="cutout-pod">
+                <img data-asset class="cutout" loading="lazy" src="../../assets/png/cutout-muscular-athlete.png" width="864" height="1152" alt="Muscular physique reference">
+                <h3 style="margin:0 0 4px">Surface Physique</h3>
+                <p class="note" style="margin:0">Posture &amp; muscle symmetry</p>
+              </div>
+              <div class="cutout-pod">
+                <img data-asset class="cutout" loading="lazy" src="../../assets/images/anatomy/anatomy-muscle-3d.webp" width="864" height="1152" alt="Anatomical muscle fibers">
+                <h3 style="margin:0 0 4px">Muscle Fibers</h3>
+                <p class="note" style="margin:0">High-contrast anatomy guide</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Library coverage by muscle group</h3>
+              <div class="chart" id="muscle-stats"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercise Filters & Progressive Cards -->
+        <div class="card" style="margin-bottom:var(--s-3)">
+          <div class="controls" style="margin-bottom:0">
+            <div class="field"><label for="ex-q">Search exercises</label><input id="ex-q" type="search" maxlength="60" placeholder="squat, bench, row"></div>
+            <div class="field"><label for="ex-muscle">Muscle group</label><select id="ex-muscle"><option value="">All</option></select></div>
+            <div class="field"><label for="ex-equip">Equipment</label><select id="ex-equip"><option value="">All</option></select></div>
+            <div class="field"><label for="ex-level">Level</label><select id="ex-level"><option value="">All</option></select></div>
+            <div class="field" style="align-self:end"><button class="btn btn--ghost" type="button" id="ex-reset">Reset</button></div>
+          </div>
+        </div>
+        <p class="note" id="ex-count" aria-live="polite"></p>
+        <div class="grid grid--3" id="ex-list"></div>
+      </section>
+
+      <!-- TAB 2: Routines -->
+      <section role="tabpanel" id="routines" aria-labelledby="t-routines" hidden>
+        <div id="routines-out"></div>
+      </section>
+
+      <!-- TAB 3: Guides -->
+      <section role="tabpanel" id="guides" aria-labelledby="t-guides" hidden>
+        <div id="guides-out"></div>
+      </section>
+
+      <!-- TAB 4: Video Vault -->
+      <section role="tabpanel" id="demos" aria-labelledby="t-demos" hidden>
+        <div class="video-theater" data-video-theater style="margin-bottom:var(--s-4)">
+          <div class="video-box">
+            <video data-asset controls muted playsinline preload="metadata" poster="../../assets/images/training/training-strength.webp" src="../../assets/videos/workout-demo.webm" width="1920" height="1080" aria-label="Workout demonstration"></video>
+          </div>
+          <div class="video-theater__bar">
+            <div>
+              <strong data-theater-title>Goblet Squat Technique Study</strong>
+              <p class="note" data-theater-desc style="margin:2px 0 0">Upright torso depth and knee tracking mechanics with a front-loaded kettlebell.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <button type="button" class="chip" data-speed="0.5" aria-pressed="false">0.5x Slow</button>
+              <button type="button" class="chip" data-speed="1" aria-pressed="true">1x</button>
+              <button type="button" class="chip" data-loop-toggle aria-pressed="false">Loop: Off</button>
+            </div>
+          </div>
+        </div>
+        <div class="chips" id="video-vault-filters">
+          <button type="button" class="chip" data-vcat="all" aria-pressed="true">All Films</button>
+          <button type="button" class="chip" data-vcat="aesthetic" aria-pressed="false">Gym &amp; Flow</button>
+          <button type="button" class="chip" data-vcat="upper" aria-pressed="false">Upper Body</button>
+          <button type="button" class="chip" data-vcat="lower" aria-pressed="false">Lower Body</button>
+          <button type="button" class="chip" data-vcat="core" aria-pressed="false">Core &amp; Conditioning</button>
+        </div>
+        <div class="grid grid--3" id="video-vault-grid"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Progressive-Disclosure Exercise Detail Modal -->
+<div class="modal-backdrop" id="ex-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ex-modal-title">
+    <div class="modal__head">
+      <div>
+        <span class="eyebrow" id="ex-modal-meta"></span>
+        <h2 id="ex-modal-title" style="margin:0"></h2>
+      </div>
+      <button type="button" class="icon-btn" id="ex-modal-close" aria-label="Close exercise details">✕</button>
+    </div>
+    <div id="ex-modal-body"></div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../js/components/chart.js"></script>
+<script src="../../data/exercises.js"></script>
+<script src="../../data/routines.js"></script>
+<script src="../../data/videos.js"></script>
+<script src="../../js/vendor/three.min.js"></script>
+<script src="../../js/vendor/GLTFLoader.js"></script>
+<script src="../../js/vendor/OrbitControls.js"></script>
+<script src="../../js/components/anatomy3d.js"></script>
+<script src="../../js/components/ipod-wheel.js"></script>
+<script src="../../js/components/video-theater.js"></script>
+<script src="../../js/pages/train.js"></script>
+<script src="../../js/components/tabs.js"></script>
+</body>
+</html>

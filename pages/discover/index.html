@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indore Gyms &amp; Coaches | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="discover" data-page="" data-env="market">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page page--bleed">
+  <section class="hero-x hero-x--blue">
+    <div class="hero-x__media"><figure class="media media--fill"><img data-asset loading="eager" src="../../assets/images/gyms/gyms-interior.webp" width="1152" height="864" alt="Strength training gym floor"></figure></div>
+    <div class="hero-x__in">
+      <span class="eyebrow">Indore Directory</span>
+      <h1 class="display">Training spaces<br>around Indore.</h1>
+      <p>Filter gyms across Vijay Nagar, New Palasia, Bhawarkuan, and Nipania by facility, meet local coaches, and compare membership quotes.</p>
+      <div class="cta-row"><a class="btn" href="../memberships/index.html">Compare memberships</a><a class="btn btn--ghost" href="../shop/index.html">Equipment Shop</a></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <nav class="subnav" aria-label="Shop & Local">
+      <a href="../shop/index.html">Equipment Shop</a>
+      <a href="index.html" aria-current="page">Indore Gyms &amp; Coaches</a>
+      <a href="../memberships/index.html">Membership Comparer</a>
+    </nav>
+
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Gyms and coaches">
+        <button role="tab" id="t-gyms" aria-controls="gyms" aria-selected="true">Gyms</button>
+        <button role="tab" id="t-trainers" aria-controls="trainers" aria-selected="false">Coaches</button>
+        <button role="tab" id="t-tour" aria-controls="tour" aria-selected="false">Floor Tour</button>
+      </div>
+      <section role="tabpanel" id="gyms" aria-labelledby="t-gyms">
+        <div class="card" style="margin-bottom:var(--s-3)">
+          <div class="controls" style="margin-bottom:0">
+            <div class="field"><label for="g-city">City</label><select id="g-city"><option value="">All</option></select></div>
+            <div class="field"><label for="g-fac">Facility</label><select id="g-fac"><option value="">Any</option></select></div>
+          </div>
+        </div>
+        <p class="note" id="g-count" aria-live="polite"></p>
+        <div class="grid grid--2" id="gym-list"></div>
+      </section>
+      <section role="tabpanel" id="trainers" aria-labelledby="t-trainers" hidden><div class="grid grid--3" id="t-list"></div></section>
+      <section role="tabpanel" id="tour" aria-labelledby="t-tour" hidden>
+        <div class="video-theater" data-video-theater>
+          <div class="video-box">
+            <video data-asset controls muted playsinline preload="metadata" poster="../../assets/images/gyms/gyms-interior.webp" src="../../assets/videos/gym-tour.webm" width="1920" height="1080" aria-label="Gym floor tour"></video>
+          </div>
+          <div class="video-theater__bar">
+            <div>
+              <strong data-theater-title>Strength Floor &amp; Leg Press Tour</strong>
+              <p class="note" data-theater-desc style="margin:2px 0 0">Controlled lower-body machine setup and floor layout walkthrough.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <button type="button" class="chip" data-speed="0.5" aria-pressed="false">0.5x Slow</button>
+              <button type="button" class="chip" data-speed="1" aria-pressed="true">1x</button>
+              <button type="button" class="chip" data-loop-toggle aria-pressed="false">Loop: Off</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../data/discover.js"></script>
+<script src="../../data/videos.js"></script>
+<script src="../../js/components/video-theater.js"></script>
+<script src="../../js/pages/discover.js"></script>
+<script src="../../js/components/tabs.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein calculator | APEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="tools" data-page="" data-env="training">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+<nav class="subnav" aria-label="Tools"><a href="bmi.html">BMI</a><a href="calories.html">Calories</a><a href="protein.html" aria-current="page">Protein</a><a href="macros.html">Macros</a><a href="planner.html">Planner</a><a href="../track/index.html">Progress</a></nav>
+<div class="page__head"><h1>Daily protein calculator</h1><p>A protein range based on your weight and goal.</p></div>
+<div class="two-col"><div class="card"><form id="calc-form" novalidate>
+<div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" inputmode="decimal" step="0.1"><span class="field__error" data-error="weight" aria-live="polite"></span></div>
+<div class="field"><label for="goal">Goal</label><select id="goal" name="goal">
+<option value="general">General health</option><option value="fitness">Regular exercise</option>
+<option value="muscle" selected>Building muscle</option><option value="fatloss">Fat loss while training</option></select></div>
+<div class="field field--check"><input id="plant" name="plant" type="checkbox"><label for="plant">Most of my protein comes from plants (vegetarian or vegan)</label></div>
+<button class="btn" type="submit">Calculate</button>
+<div class="result" data-result hidden aria-live="polite"></div></form></div>
+<div class="card"><h2>Ranges used (g per kg per day)</h2>
+<table class="table"><tr><th>Goal</th><th>Range</th></tr><tr><td>General health</td><td>0.8 to 1.0</td></tr><tr><td>Regular exercise</td><td>1.2 to 1.6</td></tr><tr><td>Building muscle</td><td>1.6 to 2.2</td></tr><tr><td>Fat loss while training</td><td>1.6 to 2.2</td></tr></table>
+<p class="note" style="margin-top:var(--s-3)">Basis: ICMR-NIN 2020 recommended intake (about 0.8 g/kg), the ISSN protein position stand (2017), and the Morton et al. meta-analysis (Br J Sports Med, 2018) for muscle gain. People with kidney disease should check with a doctor before raising protein. Estimates, not medical advice.</p></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../js/modules/calculators.js"></script>
+<script src="../../js/pages/protein.js"></script></body>
+</html>

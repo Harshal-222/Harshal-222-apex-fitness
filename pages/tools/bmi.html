@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI calculator | APEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="tools" data-page="" data-env="training">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+<nav class="subnav" aria-label="Tools"><a href="bmi.html" aria-current="page">BMI</a><a href="calories.html">Calories</a><a href="protein.html">Protein</a><a href="macros.html">Macros</a><a href="planner.html">Planner</a><a href="../track/index.html">Progress</a></nav>
+<div class="page__head"><h1>BMI calculator</h1><p>Body mass index is weight in kg divided by height in metres squared.</p></div>
+<div class="card" style="max-width:520px"><form data-bmi novalidate>
+<div class="field"><label for="pw">Weight (kg)</label><input id="pw" name="weight" type="number" inputmode="decimal" step="0.1" required><span class="field__error" data-error="weight" aria-live="polite"></span></div>
+<div class="field"><label for="ph">Height (cm)</label><input id="ph" name="height" type="number" inputmode="decimal" step="0.1" required><span class="field__error" data-error="height" aria-live="polite"></span></div>
+<button class="btn" type="submit">Calculate BMI</button>
+<div class="result" data-result hidden aria-live="polite"></div></form></div>
+<h2 style="margin-top:var(--s-4)">Categories used</h2>
+<table class="table" style="max-width:520px"><tr><th>BMI</th><th>Category</th></tr>
+<tr><td>Below 18.5</td><td>Underweight</td></tr><tr><td>18.5 to 22.9</td><td>Healthy range</td></tr>
+<tr><td>23 to 24.9</td><td>Overweight</td></tr><tr><td>25 to 29.9</td><td>Obese (class I)</td></tr><tr><td>30 and above</td><td>Obese (class II)</td></tr></table>
+<p class="note" style="margin-top:var(--s-3)">Source: WHO Western Pacific Region Asia-Pacific guidelines (2000). BMI ignores muscle mass, age and body composition, so it can mislead athletes. Not medical advice.</p>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../js/modules/calculators.js"></script>
+<script src="../../js/pages/bmi.js"></script>
+</body>
+</html>

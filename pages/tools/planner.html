@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workout planner | APEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="tools" data-page="" data-env="training">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+<nav class="subnav" aria-label="Tools"><a href="bmi.html">BMI</a><a href="calories.html">Calories</a><a href="protein.html">Protein</a><a href="macros.html">Macros</a><a href="planner.html" aria-current="page">Planner</a><a href="../track/index.html">Progress</a></nav><div class="page__head"><h1>Workout planner</h1><p>Build your week from the exercise library. Saved in this browser only.</p></div>
+<div class="two-col"><div class="card"><h3>Add an exercise</h3><form id="plan-form" novalidate>
+<div class="form-grid"><div class="field"><label for="p-day">Day</label><select id="p-day" name="day"></select></div><div class="field"><label for="p-ex">Exercise</label><select id="p-ex" name="exercise"></select></div>
+<div class="field"><label for="p-sets">Sets</label><input id="p-sets" name="sets" type="number" inputmode="decimal" step="1"><span class="field__error" data-error="sets" aria-live="polite"></span></div><div class="field"><label for="p-reps">Reps (8 or 8-12)</label><input id="p-reps" name="reps" type="text" maxlength="7"><span class="field__error" data-error="reps" aria-live="polite"></span></div></div><button class="btn" type="submit">Add</button></form></div>
+<div class="card"><h3>Or start from an example routine</h3><form id="routine-form"><div class="form-grid"><div class="field"><label for="r-routine">Routine day</label><select id="r-routine" name="routine"></select></div><div class="field"><label for="r-day">Put it on</label><select id="r-day" name="day"></select></div></div><button class="btn btn--ghost" type="submit">Add to my week</button></form></div></div>
+<p class="status" data-status role="status"></p>
+<div class="stats" style="margin-top:var(--s-3)"><div class="card stat"><strong id="week-total">0</strong><span>Planned sets this week</span></div></div>
+<div class="card"><h3>Sets per muscle group</h3><div class="chart" id="week-summary"></div></div>
+<h2 style="margin-top:var(--s-4)">Your week</h2><div class="grid grid--3" id="week-out"></div>
+<p style="margin-top:var(--s-3)"><button class="btn btn--ghost" type="button" id="plan-clear">Clear week</button></p><p class="note">Plans are examples of common structures, not personal prescriptions. Start light and stop if anything hurts.</p>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../js/components/chart.js"></script>
+<script src="../../data/exercises.js"></script>
+<script src="../../data/routines.js"></script>
+<script src="../../js/pages/planner.js"></script>
+</body>
+</html>

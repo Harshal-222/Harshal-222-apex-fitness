@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goals | APEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="track" data-page="" data-env="training">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+<nav class="subnav" aria-label="Tracking">
+<a href="index.html">Overview</a>
+<a href="weight.html">Weight</a>
+<a href="measurements.html">Measurements</a>
+<a href="exercise-log.html">Exercise log</a>
+<a href="goals.html" aria-current="page">Goals</a>
+</nav>
+<div class="page__head"><h1>Fitness goals</h1><p>Set a start and a target. Progress works for gaining or losing.</p></div>
+<div class="card"><form id="goal-form" novalidate>
+<div class="form-grid"><div class="field"><label for="title">Goal</label><input id="title" name="title" type="text"  maxlength="60" autocomplete="off"><span class="field__error" data-error="title" aria-live="polite"></span></div> <div class="field"><label for="unit">Unit (optional)</label><input id="unit" name="unit" type="text"  maxlength="10"><span class="field__error" data-error="unit" aria-live="polite"></span></div> <div class="field"><label for="start">Start value</label><input id="start" name="start" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="start" aria-live="polite"></span></div> <div class="field"><label for="target">Target value</label><input id="target" name="target" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="target" aria-live="polite"></span></div> <div class="field"><label for="current">Current (optional)</label><input id="current" name="current" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="current" aria-live="polite"></span></div> <div class="field"><label for="deadline">Deadline (optional)</label><input id="deadline" name="deadline" type="date"  ><span class="field__error" data-error="deadline" aria-live="polite"></span></div></div>
+<div class="field field--check"><input id="linked" name="linked" type="checkbox"><label for="linked">Follow my latest weight log entry (for weight goals)</label></div>
+<button class="btn" type="submit">Add goal</button><p class="status" data-status role="status"></p></form></div>
+<div class="card" style="margin-top:var(--s-3)"><div class="table-wrap"><table class="table"><thead><tr><th>Goal</th><th>Range</th><th>Current</th><th>Progress</th><th>Deadline</th><th></th></tr></thead><tbody id="goal-rows"></tbody></table></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../js/pages/goals.js"></script></body>
+</html>

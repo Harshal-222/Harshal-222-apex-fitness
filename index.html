@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX — Train. Fuel. Perform.</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body data-root="" data-section="home" data-page="home" data-env="home">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+
+<main id="main" class="page page--bleed">
+  <!-- Hero: Full-bleed motion (single uploaded video) -->
+  <section class="hero-apex">
+    <div class="hero-apex__media">
+      <video id="home-hero-video" data-asset autoplay muted loop playsinline poster="assets/images/hero/home-hero.webp" src="assets/videos/hero-battle-ropes.mp4" aria-label="Battle ropes conditioning"></video>
+    </div>
+    <canvas class="ambient-snow" data-snow aria-hidden="true"></canvas>
+    <div class="hero-apex__grid" style="grid-template-columns:1fr auto;align-items:end">
+      <div>
+        <h1 class="hero-apex__title">TRAIN.<br>FUEL.<br>PERFORM.</h1>
+        <p class="hero-apex__lead">Strength, nutrition, and gear.</p>
+        <div class="cta-row">
+          <a class="btn" href="pages/train/index.html">Start Training</a>
+          <a class="btn btn--ghost" href="pages/shop/index.html">Shop Gear</a>
+        </div>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" id="hero-video-toggle" aria-pressed="true" style="color:#fff;border-color:rgba(255,255,255,.28)">Pause</button>
+    </div>
+  </section>
+
+  <!-- Core Pillars (R · G · B) -->
+  <section class="story-band">
+    <div class="wrap" style="padding-top:0;padding-bottom:0">
+      <div class="pillars">
+        <a class="pillar pillar--red" href="pages/train/index.html">
+          <figure class="media"><img data-asset loading="lazy" src="assets/images/home/home-training-athlete.webp" width="1152" height="864" alt="Strength training"></figure>
+          <div class="pillar__in">
+            <span class="pillar__tag"><span class="n-dot"></span>Training</span>
+            <h3>3D Anatomy &amp; Lifts</h3>
+            <span class="btn btn--sm btn--light">Explore</span>
+          </div>
+        </a>
+        <a class="pillar pillar--green" href="pages/nutrition/vegetarian.html">
+          <figure class="media"><img data-asset loading="lazy" src="assets/images/dishes/paneer-tikka-bowl.jpg" width="1024" height="768" alt="Vegetarian nutrition bowl"></figure>
+          <div class="pillar__in">
+            <span class="pillar__tag"><span class="n-dot n-dot--green"></span>Veg Hub</span>
+            <h3>Nutrition &amp; Meals</h3>
+            <span class="btn btn--sm btn--light">Explore</span>
+          </div>
+        </a>
+        <a class="pillar pillar--blue" href="pages/shop/index.html">
+          <figure class="media"><img data-asset loading="lazy" src="assets/images/home/home-equipment-showcase.webp" width="1152" height="864" alt="Training gear"></figure>
+          <div class="pillar__in">
+            <span class="pillar__tag"><span class="n-dot n-dot--blue"></span>Shop</span>
+            <h3>Apparel &amp; Gear</h3>
+            <span class="btn btn--sm btn--light">Shop Now</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Brand Gear & Apparel Carousel -->
+  <section class="story-band story-band--tint env-market">
+    <div class="wrap" style="padding-top:0;padding-bottom:0">
+      <div class="carousel" data-carousel>
+        <div class="carousel__bar">
+          <div>
+            <span class="eyebrow"><span class="n-dot n-dot--blue"></span>Shop</span>
+            <h2 style="margin:0">Latest gear &amp; apparel</h2>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <a class="btn btn--sm" href="pages/shop/index.html" style="margin-right:6px">View All</a>
+            <button class="carousel__btn" type="button" data-prev aria-label="Previous">&#8249;</button>
+            <button class="carousel__btn" type="button" data-next aria-label="Next">&#8250;</button>
+          </div>
+        </div>
+        <div class="carousel__track" id="home-shop-track" tabindex="0" aria-label="Featured training gear and apparel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Anatomy Lab -->
+  <section class="story-band">
+    <div class="wrap" style="padding-top:0;padding-bottom:0">
+      <div class="story-chapter">
+        <div>
+          <span class="eyebrow"><span class="n-dot"></span>3D Anatomy</span>
+          <h2>Study every movement.</h2>
+          <div class="story-metrics">
+            <div class="story-metric"><strong>3D</strong><span>Muscle &amp; bone</span></div>
+            <div class="story-metric"><strong>28</strong><span>Exercises</span></div>
+            <div class="story-metric"><strong>1RM</strong><span>PR tracker</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="pages/train/index.html">Open Training Lab</a>
+            <a class="btn btn--ghost" href="pages/track/index.html">Progress</a>
+          </div>
+        </div>
+        <div data-anatomy3d data-compact="1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nothing Modular Widgets -->
+  <section class="story-band story-band--tint">
+    <div class="wrap" style="padding-top:0;padding-bottom:0">
+      <div class="split">
+        <div style="display:grid;gap:var(--s-3)">
+          <div class="ipod-deck ipod-deck--split" data-ipod-deck="home">
+            <div class="ipod-screen">
+              <div>
+                <div class="ipod-screen__top"><span data-ipod-tag>01 · 3D BIO-ENGINE</span><span><span class="n-dot" style="margin-right:4px"></span>LIVE</span></div>
+                <div class="ipod-screen__val" data-ipod-val>0° ORBIT</div>
+                <p class="ipod-screen__sub" data-ipod-sub>Rotate dial to switch modes</p>
+              </div>
+              <div style="margin-top:var(--s-2)">
+                <a class="btn btn--sm" data-ipod-link href="pages/train/index.html">Open 3D Lab</a>
+              </div>
+            </div>
+            <div class="ipod-wheel" role="application" aria-label="Interactive rotary dial">
+              <div class="ipod-wheel__ticks"></div>
+              <button type="button" class="ipod-wheel__btn ipod-wheel__btn--top" data-wheel-act="menu">Reset</button>
+              <button type="button" class="ipod-wheel__btn ipod-wheel__btn--left" data-wheel-act="prev" aria-label="Previous mode">&#9664;&#9664;</button>
+              <button type="button" class="ipod-wheel__btn ipod-wheel__btn--right" data-wheel-act="next" aria-label="Next mode">&#9654;&#9654;</button>
+              <button type="button" class="ipod-wheel__btn ipod-wheel__btn--bottom" data-wheel-act="play" aria-label="Cycle mode">&#9654;&#10073;&#10073;</button>
+              <button type="button" class="ipod-wheel__center" aria-label="Select mode">Select</button>
+            </div>
+          </div>
+
+          <div class="n-mini-grid">
+            <div class="n-widget n-widget--dark n-widget--dots">
+              <div class="n-widget__head">
+                <span class="n-widget__tag"><span class="n-dot"></span>Rest Timer</span>
+              </div>
+              <div class="n-clock-val" id="n-timer-val">01:30</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+                <button type="button" class="btn btn--sm" id="n-timer-toggle">Start</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="n-timer-60" style="color:#fff;border-color:rgba(255,255,255,.22)">60s</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="n-timer-90" style="color:#fff;border-color:rgba(255,255,255,.22)">90s</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="n-timer-reset" style="color:#fff;border-color:rgba(255,255,255,.22)">Reset</button>
+              </div>
+            </div>
+
+            <div class="n-widget n-widget--dots">
+              <div class="n-widget__head">
+                <span class="n-widget__tag"><span class="n-dot n-dot--green"></span>Hydration</span>
+                <span class="pill" id="n-water-litres">0.0 / 2.4 L</span>
+              </div>
+              <div class="n-clock-val" id="n-water-count">0 / 8</div>
+              <div class="n-seg-bar" id="n-water-bars" aria-label="Daily hydration glasses"></div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn btn--sm" id="n-water-add" style="background:var(--green);border-color:var(--green)">+ 300 ml</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="n-water-sub">− 1</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:var(--s-3);align-content:start">
+          <div class="card card--red">
+            <div class="card-head">
+              <span class="hw-icon hw-icon--sm" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              </span>
+              <h3>Quick BMI</h3>
+            </div>
+            <form data-bmi novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="q-w">Weight (kg)</label><input id="q-w" name="weight" type="number" inputmode="decimal" step="0.1" placeholder="72" required><span class="field__error" data-error="weight" aria-live="polite"></span></div>
+                <div class="field"><label for="q-h">Height (cm)</label><input id="q-h" name="height" type="number" inputmode="decimal" step="0.1" placeholder="175" required><span class="field__error" data-error="height" aria-live="polite"></span></div>
+              </div>
+              <div class="cta-row" style="margin-top:0">
+                <button class="btn" type="submit">Calculate</button>
+                <a class="btn btn--ghost" href="pages/tools/index.html">All Calculators</a>
+              </div>
+              <div class="result" data-result hidden aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="n-widget n-widget--dots" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <span class="n-widget__tag" style="margin-bottom:4px"><span class="n-dot n-dot--blue"></span>Weekly Split</span>
+              <h3 style="margin:0">Plan your training week</h3>
+            </div>
+            <a class="btn btn--sm" href="pages/tools/planner.html">Open Planner</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Veg Hub Spotlight -->
+  <section class="story-band env-nutrition">
+    <div class="wrap" style="padding-top:0;padding-bottom:0">
+      <div class="story-chapter story-chapter--rev">
+        <div class="story-frame">
+          <img data-asset loading="lazy" src="assets/images/nutrition/diet-protein-foods.webp" width="1152" height="864" alt="Vegetarian protein foods">
+        </div>
+        <div>
+          <span class="eyebrow"><span class="n-dot n-dot--green"></span>Veg Hub</span>
+          <h2>High-protein nutrition.</h2>
+          <div class="grid grid--2" id="home-protein" style="margin:var(--s-3) 0"></div>
+          <div class="cta-row">
+            <a class="btn" href="pages/nutrition/vegetarian.html">Open Veg Hub</a>
+            <a class="btn btn--ghost" href="pages/nutrition/index.html">Dishes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Editorial Banner -->
+  <section class="hero-x" style="min-height:420px">
+    <div class="hero-x__media">
+      <figure class="media media--fill"><img data-asset loading="lazy" src="assets/images/home/home-fitness-lifestyle.webp" width="1344" height="756" alt="Athletes training together"></figure>
+    </div>
+    <canvas class="ambient-snow" data-snow aria-hidden="true"></canvas>
+    <div class="hero-x__in">
+      <h2 style="font-size:clamp(2.2rem,5.2vw,3.8rem);color:#ffffff;max-width:16ch">Every rep counts.</h2>
+      <div class="cta-row">
+        <a class="btn btn--light" href="pages/tools/index.html">Calculators</a>
+        <a class="btn btn--ghost" href="pages/learn/index.html">Knowledge</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/core/storage.js"></script>
+<script src="js/core/layout.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/modules/calculators.js"></script>
+<script src="data/foods.js"></script>
+<script src="data/products.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/GLTFLoader.js"></script>
+<script src="js/vendor/OrbitControls.js"></script>
+<script src="js/components/anatomy3d.js"></script>
+<script src="js/components/ipod-wheel.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/bmi.js"></script>
+</body>
+</html>

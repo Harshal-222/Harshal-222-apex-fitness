@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro calculator | APEX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="tools" data-page="" data-env="training">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page">
+<nav class="subnav" aria-label="Tools"><a href="bmi.html">BMI</a><a href="calories.html">Calories</a><a href="protein.html">Protein</a><a href="macros.html" aria-current="page">Macros</a><a href="planner.html">Planner</a><a href="../track/index.html">Progress</a></nav>
+<div class="page__head"><h1>Macronutrient calculator</h1><p>Split a calorie target into protein, fat and carbohydrate.</p></div>
+<div class="two-col"><div class="card"><form id="calc-form" novalidate>
+<div class="form-grid"><div class="field"><label for="kcal">Calorie target (kcal)</label><input id="kcal" name="kcal" type="number" inputmode="decimal" step="1"><span class="field__error" data-error="kcal" aria-live="polite"></span></div> <div class="field"><label for="weight">Weight (kg)</label><input id="weight" name="weight" type="number" inputmode="decimal" step="0.1"><span class="field__error" data-error="weight" aria-live="polite"></span></div>
+<div class="field"><label for="protein">Protein (g per kg)</label><input id="protein" name="protein" type="number" inputmode="decimal" step="0.1" value="1.8"><span class="field__error" data-error="protein" aria-live="polite"></span></div> <div class="field"><label for="fat">Fat (% of calories)</label><input id="fat" name="fat" type="number" inputmode="decimal" step="1" value="25"><span class="field__error" data-error="fat" aria-live="polite"></span></div></div>
+<button class="btn" type="submit">Calculate</button>
+<div class="result" data-result hidden aria-live="polite"></div></form>
+<p class="note" style="margin-top:var(--s-3)">Tip: run the <a href="calories.html">calorie calculator</a> first and this form fills in for you.</p></div>
+<div class="card"><h2>How it works</h2>
+<p>Protein grams = g per kg x body weight. Fat grams = calories x fat share / 9. Carbohydrate gets the remaining calories, divided by 4. Protein and carbohydrate give 4 kcal per gram and fat gives 9.</p>
+<p class="note">Defaults of 1.8 g/kg protein and 25% fat are a common starting point, not a rule. Estimates, not medical advice.</p></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../js/modules/calculators.js"></script>
+<script src="../../js/pages/macros.js"></script></body>
+</html>

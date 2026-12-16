@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memberships | APEX</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/icons/apex-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@500;600&amp;family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../css/components.css">
+</head>
+<body data-root="../../" data-section="memberships" data-page="" data-env="market">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main" class="page page--bleed">
+  <section class="hero-x hero-x--blue">
+    <div class="hero-x__media"><figure class="media media--fill"><img data-asset loading="eager" src="../../assets/images/memberships/membership-banner.webp" width="1344" height="756" alt="Gym membership reception"></figure></div>
+    <div class="hero-x__in">
+      <span class="eyebrow">Memberships</span>
+      <h1 class="display">Compare true<br>monthly cost.</h1>
+      <p>Evaluate monthly, quarterly, and annual quotes including joining fees, and prepare trial or enquiry drafts locally before visiting in person.</p>
+      <div class="cta-row"><a class="btn" href="#compare">Open cost comparer</a></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <nav class="subnav" aria-label="Shop & Local">
+      <a href="../shop/index.html">Equipment Shop</a>
+      <a href="../discover/index.html">Indore Gyms &amp; Coaches</a>
+      <a href="index.html" aria-current="page">Membership Comparer</a>
+    </nav>
+
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Membership sections">
+        <button role="tab" id="t-plans" aria-controls="plans" aria-selected="true">Plan types</button>
+        <button role="tab" id="t-compare" aria-controls="compare" aria-selected="false">Cost comparer</button>
+        <button role="tab" id="t-enquiry" aria-controls="enquiry" aria-selected="false">Enquiry draft</button>
+        <button role="tab" id="t-trial" aria-controls="trial" aria-selected="false">Trial pass draft</button>
+      </div>
+      <section role="tabpanel" id="plans" aria-labelledby="t-plans">
+        <div class="card"><h2>Common gym plan structures</h2><p class="note">Membership pricing varies by studio and season. Always confirm terms in writing before paying.</p><div class="table-wrap"><table class="table"><thead><tr><th>Plan</th><th>Typical structure</th><th>Questions to ask</th></tr></thead><tbody>
+        <tr><td>Monthly</td><td>Highest per-month rate, minimal commitment</td><td>Notice period and auto-renewal terms</td></tr>
+        <tr><td>Quarterly</td><td>Three months billed upfront</td><td>Freeze options and refund policy</td></tr>
+        <tr><td>Annual</td><td>Lowest monthly effective rate</td><td>Transferability and pause allowances</td></tr>
+        <tr><td>Day pass / trial</td><td>Single or multi-day floor access</td><td>Whether trial fee credits towards joining</td></tr></tbody></table></div></div>
+      </section>
+      <section role="tabpanel" id="compare" aria-labelledby="t-compare" hidden>
+        <h2>True monthly cost comparer</h2><p>Enter real quotes from gyms you visit to compute effective cost per month including joining fees.</p>
+        <form id="compare-form" novalidate><div class="grid grid--3">
+          <div class="card"><h3>Offer 1</h3><div class="field"><label for="c-name1">Gym or plan name</label><input id="c-name1" name="name1" type="text" maxlength="30"><span class="field__error" data-error="name1" aria-live="polite"></span></div><div class="field"><label for="c-price1">Total price (INR)</label><input id="c-price1" name="price1" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="price1" aria-live="polite"></span></div><div class="field"><label for="c-months1">Months covered</label><input id="c-months1" name="months1" type="number" inputmode="decimal" step="1"><span class="field__error" data-error="months1" aria-live="polite"></span></div><div class="field"><label for="c-fee1">Joining fee (optional)</label><input id="c-fee1" name="fee1" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="fee1" aria-live="polite"></span></div></div>
+          <div class="card"><h3>Offer 2</h3><div class="field"><label for="c-name2">Gym or plan name</label><input id="c-name2" name="name2" type="text" maxlength="30"><span class="field__error" data-error="name2" aria-live="polite"></span></div><div class="field"><label for="c-price2">Total price (INR)</label><input id="c-price2" name="price2" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="price2" aria-live="polite"></span></div><div class="field"><label for="c-months2">Months covered</label><input id="c-months2" name="months2" type="number" inputmode="decimal" step="1"><span class="field__error" data-error="months2" aria-live="polite"></span></div><div class="field"><label for="c-fee2">Joining fee (optional)</label><input id="c-fee2" name="fee2" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="fee2" aria-live="polite"></span></div></div>
+          <div class="card"><h3>Offer 3</h3><div class="field"><label for="c-name3">Gym or plan name</label><input id="c-name3" name="name3" type="text" maxlength="30"><span class="field__error" data-error="name3" aria-live="polite"></span></div><div class="field"><label for="c-price3">Total price (INR)</label><input id="c-price3" name="price3" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="price3" aria-live="polite"></span></div><div class="field"><label for="c-months3">Months covered</label><input id="c-months3" name="months3" type="number" inputmode="decimal" step="1"><span class="field__error" data-error="months3" aria-live="polite"></span></div><div class="field"><label for="c-fee3">Joining fee (optional)</label><input id="c-fee3" name="fee3" type="number" inputmode="decimal" step="any"><span class="field__error" data-error="fee3" aria-live="polite"></span></div></div>
+        </div><button class="btn" type="submit">Compare quotes</button></form>
+        <div id="compare-out" aria-live="polite" style="margin-top:var(--s-3)"></div>
+      </section>
+      <section role="tabpanel" id="enquiry" aria-labelledby="t-enquiry" hidden>
+        <div class="card" style="max-width:560px"><form id="enquiry-form" novalidate><div class="field"><label for="e-name">Your name</label><input id="e-name" name="name" type="text"><span class="field__error" data-error="name" aria-live="polite"></span></div><div class="field"><label for="e-email">Email</label><input id="e-email" name="email" type="email"><span class="field__error" data-error="email" aria-live="polite"></span></div><div class="field"><label for="e-gym">Gym</label><select id="e-gym" name="gym"></select></div><div class="field"><label for="e-message">Message (10 to 300 characters)</label><textarea id="e-message" name="message" maxlength="300"></textarea><span class="field__error" data-error="message" aria-live="polite"></span></div><button class="btn" type="submit">Save enquiry draft</button><p class="msg" data-msg role="status"></p></form><p class="note" style="margin-top:8px">Saved locally in your browser; online gym booking requires a live studio backend.</p></div>
+      </section>
+      <section role="tabpanel" id="trial" aria-labelledby="t-trial" hidden>
+        <div class="card" style="max-width:560px"><form id="trial-form" novalidate><div class="field"><label for="r-name">Your name</label><input id="r-name" name="name" type="text"><span class="field__error" data-error="name" aria-live="polite"></span></div><div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email"><span class="field__error" data-error="email" aria-live="polite"></span></div><div class="field"><label for="r-gym">Gym</label><select id="r-gym" name="gym"></select></div><div class="field"><label for="r-date">Preferred date</label><input id="r-date" name="date" type="date"><span class="field__error" data-error="date" aria-live="polite"></span></div><button class="btn" type="submit">Save trial note</button><p class="msg" data-msg role="status"></p></form><p class="note" style="margin-top:8px">Saved locally in your browser as a visit reminder.</p></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="../../js/core/storage.js"></script>
+<script src="../../js/core/layout.js"></script>
+<script src="../../js/core/utils.js"></script>
+<script src="../../data/discover.js"></script>
+<script src="../../js/pages/memberships.js"></script>
+<script src="../../js/components/tabs.js"></script>
+</body>
+</html>
