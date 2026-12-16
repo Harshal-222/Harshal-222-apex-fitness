@@ -1,5 +1,5 @@
 /* Indian & International Dishes: every macro and calorie total is computed dynamically
-   from verified ingredients in data/foods.js at display time — never typed or fabricated. */
+   from reference ingredients in data/foods.js at display time. Values are estimates, not laboratory analysis. */
 (function () {
   var FP = (window.FP = window.FP || {});
   FP.data = FP.data || {};
