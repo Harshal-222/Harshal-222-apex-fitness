@@ -17,22 +17,20 @@
 <div id="site-header"></div>
 
 <main id="main" class="page page--bleed">
-  <!-- Hero: Full-bleed motion (single uploaded video) -->
+  <!-- APEX campaign hero -->
   <section class="hero-apex">
-    <div class="hero-apex__media">
-      <video id="home-hero-video" data-asset autoplay muted loop playsinline poster="assets/images/hero/home-hero.webp" src="assets/videos/hero-battle-ropes.mp4" aria-label="Battle ropes conditioning"></video>
+    <div class="hero-apex__media" aria-hidden="true">
+      <img src="assets/images/hero/home-hero.webp" alt="">
     </div>
-    <canvas class="ambient-snow" data-snow aria-hidden="true"></canvas>
-    <div class="hero-apex__grid" style="grid-template-columns:1fr auto;align-items:end">
-      <div>
-        <h1 class="hero-apex__title">TRAIN.<br>FUEL.<br>PERFORM.</h1>
-        <p class="hero-apex__lead">Strength, nutrition, and gear.</p>
-        <div class="cta-row">
-          <a class="btn" href="pages/train/index.html">Start Training</a>
-          <a class="btn btn--ghost" href="pages/shop/index.html">Shop Gear</a>
+    <div class="hero-apex__grid">
+      <div class="hero-apex__copy">
+        <h1 class="hero-apex__title">TRAIN.<br>FUEL.<br><span>PERFORM.</span></h1>
+        <p class="hero-apex__lead">A complete fitness platform to train smarter,<br class="hero-apex__desktop-break"> eat better, track progress, and build a stronger you.</p>
+        <div class="cta-row hero-apex__actions">
+          <a class="btn hero-apex__primary" href="pages/train/index.html">Start Training <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost hero-apex__secondary" href="pages/shop/index.html">Explore APEX</a>
         </div>
       </div>
-      <button type="button" class="btn btn--ghost btn--sm" id="hero-video-toggle" aria-pressed="true" style="color:#fff;border-color:rgba(255,255,255,.28)">Pause</button>
     </div>
   </section>
 
